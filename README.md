@@ -73,6 +73,17 @@ WinSparkle provides a companion tool, `winsparkle-tool`, to generate keys and si
 
 See the output of `winsparkle-tool --help` for more information.
 
+On Linux, macOS and other Unix systems, install the libsodium development files and
+pkg-config, then run `make -C tools` to build `tools/winsparkle-tool` from the checkout.
+
+To sign an update with Docker, run this command from the directory containing
+your private key and installer.
+
+```sh
+docker run --rm -v "$PWD:/work:ro" ghcr.io/vslavik/winsparkle-tool:latest sign -f private.key Updater.exe
+```
+
+
 ### Prepare signing with EdDSA signatures:
 
 1. First, make yourself a pair of EdDSA keys, using `winsparkle-tool generate-key`. This needs to be done only once.
