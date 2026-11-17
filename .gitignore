@@ -22,3 +22,6 @@ pascal/lib/
 pascal/backup/
 .vs
 .lycheecache
+/tools/winsparkle-tool
+/tools/*.o
+/tools/*.d
