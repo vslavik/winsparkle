@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: winsparkle\n"
 "POT-Creation-Date: 2019-10-06 14:19+0200\n"
-"PO-Revision-Date: 2025-10-13 16:30\n"
+"PO-Revision-Date: 2026-11-28 15:12\n"
 "Last-Translator: Václav Slavík <vaclav@slavik.io>\n"
 "Language-Team: Danish\n"
 "Language: da_DK\n"
@@ -56,7 +56,7 @@ msgstr "Starter installationsprogrammet..."
 
 #: src/ui.cpp:683
 msgid "Failed to launch the installer."
-msgstr "Kunne ikke starte installationsprogrammet."
+msgstr "Mislykkedes at starte installationsprogrammet."
 
 #: src/ui.cpp:726
 msgid "Checking for updates..."
@@ -68,12 +68,12 @@ msgstr "Afbryd"
 
 #: src/ui.cpp:754
 msgid "You're up to date!"
-msgstr "Du er opdateret!"
+msgstr "Alt er opdateret!"
 
 #: src/ui.cpp:761
 #, c-format
 msgid "%s %s is currently the newest version available."
-msgstr "%s %s er pt. senest tilgængelige version."
+msgstr "%s %s er p.t. den senest tilgængelige version."
 
 #: src/ui.cpp:774
 msgid "Close"
@@ -117,7 +117,7 @@ msgstr "%s af %s"
 
 #: src/ui.cpp:960
 msgid "Ready to install."
-msgstr "Klar til at installere."
+msgstr "Klar til installation."
 
 #: src/ui.cpp:1105
 msgid "Check for updates automatically?"
@@ -126,7 +126,7 @@ msgstr "Søg automatisk efter opdateringer?"
 #: src/ui.cpp:1115
 #, c-format
 msgid "Should %s automatically check for updates? You can always check for updates manually from the menu."
-msgstr "Skal %s automatisk søge efter opdateringer? Man kan altid søge efter opdateringer manuelt i menuen."
+msgstr "Skal %s automatisk søge efter opdateringer? Der kan altid søges efter opdateringer manuelt i menuen."
 
 #: src/ui.cpp:1129
 msgid "Check automatically"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: winsparkle\n"
 "POT-Creation-Date: 2019-10-06 14:19+0200\n"
-"PO-Revision-Date: 2024-12-02 18:00\n"
+"PO-Revision-Date: 2026-11-28 15:12\n"
 "Last-Translator: Václav Slavík <vaclav@slavik.io>\n"
 "Language-Team: Greek\n"
 "Language: el_GR\n"
@@ -56,7 +56,7 @@ msgstr "Εκκίνηση του προγράμματος εγκατάσταση�
 
 #: src/ui.cpp:683
 msgid "Failed to launch the installer."
-msgstr "Απέτυχε να ξεκινήσει το πρόγραμμα εγκατάστασης."
+msgstr "Δεν ήταν δυνατή η εκκίνηση του προγράμματος εγκατάστασης."
 
 #: src/ui.cpp:726
 msgid "Checking for updates..."
@@ -73,7 +73,7 @@ msgstr "Είστε ενημερωμένοι!"
 #: src/ui.cpp:761
 #, c-format
 msgid "%s %s is currently the newest version available."
-msgstr "Το %s %s αυτή τη στιγμή είναι η νεώτερη έκδοση που είναι διαθέσιμη."
+msgstr "Διαθέτετε την τελευταία έκδοση του %s (%s)."
 
 #: src/ui.cpp:774
 msgid "Close"
@@ -85,7 +85,7 @@ msgstr "Σφάλμα ενημέρωσης!"
 
 #: src/ui.cpp:801
 msgid "An error occurred in retrieving update information; are you connected to the internet? Please try again later."
-msgstr "Παρουσιάστηκε σφάλμα στον έλεγχο ενημερώσεων· υπάρχει σύνδεση με το Διαδίκτυο; Παρακαλώ προσπαθήστε ξανά αργότερα."
+msgstr "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Βεβαιωθείτε ότι υπάρχει σύνδεση στο διαδίκτυο και προσπαθήστε ξανά."
 
 #: src/ui.cpp:804
 msgid "The update is improperly signed."
