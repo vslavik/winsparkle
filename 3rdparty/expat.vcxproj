@@ -231,7 +231,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="expat\expat\lib\random_rand_s.c" />
-    <ClCompile Include="expat\expat\lib\xmlparse.c" />
+    <ClCompile Include="expat\expat\lib\xcs.c" />
+    <ClCompile Include="expat\expat\lib\xmlparse.c">
+      <DisableSpecificWarnings>4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
     <ClCompile Include="expat\expat\lib\xmlrole.c" />
     <ClCompile Include="expat\expat\lib\xmltok.c" />
     <ClCompile Include="expat\expat\lib\xmltok_impl.c" />
@@ -248,6 +251,7 @@
     <ClInclude Include="expat\expat\lib\nametab.h" />
     <ClInclude Include="expat\expat\lib\utf8tab.h" />
     <ClInclude Include="expat\expat\lib\winconfig.h" />
+    <ClInclude Include="expat\expat\lib\xcs.h" />
     <ClInclude Include="expat\expat\lib\xmlrole.h" />
     <ClInclude Include="expat\expat\lib\xmltok.h" />
     <ClInclude Include="expat\expat\lib\xmltok_impl.h" />
