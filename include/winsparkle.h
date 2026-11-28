@@ -115,13 +115,13 @@ detects the UI language automatically.
 //@{
 
 /**
-    Sets UI language from its ISO code.
+    Sets the UI language from a language code.
 
     This function must be called before win_sparkle_init().
 
-    @param lang ISO 639 language code with an optional ISO 3166 country
-                code, e.g. "fr", "pt-PT", "pt-BR" or "pt_BR", as used
-                e.g. by ::GetThreadPreferredUILanguages() too.
+    @param lang Language code as a language tag or POSIX-like locale
+                e.g. "fr", "pt-PT", "pt-BR" or "pt_BR", "zh-Hant" or "sr-Latn" etc.
+                See ::GetThreadPreferredUILanguages().
 
     @since 0.5
 

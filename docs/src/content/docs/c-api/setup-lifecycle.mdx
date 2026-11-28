@@ -216,14 +216,14 @@ called, WinSparkle detects the UI language automatically.
 void win_sparkle_set_lang(const char *lang);
 ```
 
-Sets UI language from its ISO code.
+Sets the UI language from a language code.
 
 This function must be called before [win_sparkle_init()](#win_sparkle_init).
 
-**Parameter:** `lang` is an ISO 639 language code with an optional ISO 3166
-country code, e.g. `"fr"`, `"pt-PT"`, `"pt-BR"` or `"pt_BR"`, as used e.g. by
-[GetThreadPreferredUILanguages()](https://learn.microsoft.com/en-us/windows/win32/api/winnls/nf-winnls-getthreadpreferreduilanguages)
-too.
+**Parameter:** `lang` is a language code as a language tag or POSIX-like locale,
+e.g. `"fr"`, `"pt-PT"`, `"pt-BR"` or `"pt_BR"`, `"zh-Hant"` or `"sr-Latn"` etc.
+See
+[GetThreadPreferredUILanguages()](https://learn.microsoft.com/en-us/windows/win32/api/winnls/nf-winnls-getthreadpreferreduilanguages).
 
 See also: [win_sparkle_set_langid()](#win_sparkle_set_langid)
 
