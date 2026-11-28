@@ -328,6 +328,9 @@ wxString NormalizeLanguage(wxString language)
         }
     }
 
+    // Compatiblity workaround for wx-3.2 bug, see https://github.com/vslavik/winsparkle/issues/303
+    language.MakeLower();
+
     return language;
 }
 
