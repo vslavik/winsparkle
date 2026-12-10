@@ -35,6 +35,7 @@
 //
 // Recommended setting: 0 (please update your code)
 #define WXWIN_COMPATIBILITY_2_8 0
+#define WXWIN_COMPATIBILITY_3_2 1
 
 // This setting determines the compatibility with 3.0 API: set it to 0 to
 // flag all cases of using deprecated functions.

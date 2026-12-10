@@ -58,6 +58,7 @@ set(SOURCES
   ${SOURCE_DIR}/wxWidgets/src/common/convauto.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/ctrlcmn.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/ctrlsub.cpp
+  ${SOURCE_DIR}/wxWidgets/src/common/curbndl.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/dcbase.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/dcbufcmn.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/dircmn.cpp
@@ -119,7 +120,6 @@ set(SOURCES
   ${SOURCE_DIR}/wxWidgets/src/common/strconv.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/stream.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/string.cpp
-  ${SOURCE_DIR}/wxWidgets/src/common/stringimpl.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/stringops.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/strvararg.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/sysopt.cpp
@@ -127,7 +127,6 @@ set(SOURCES
   ${SOURCE_DIR}/wxWidgets/src/common/textcmn.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/textentrycmn.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/textmeasurecmn.cpp
-  ${SOURCE_DIR}/wxWidgets/src/common/threadinfo.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/time.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/timercmn.cpp
   ${SOURCE_DIR}/wxWidgets/src/common/timerimpl.cpp
@@ -169,6 +168,7 @@ set(SOURCES
   ${SOURCE_DIR}/wxWidgets/src/msw/colour.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/control.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/cursor.cpp
+  ${SOURCE_DIR}/wxWidgets/src/msw/darkmode.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/dc.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/dcclient.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/dcmemory.cpp
@@ -201,6 +201,7 @@ set(SOURCES
   ${SOURCE_DIR}/wxWidgets/src/msw/ole/oleutils.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/ole/safearray.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/ole/uuid.cpp
+  ${SOURCE_DIR}/wxWidgets/src/msw/overlay.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/pen.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/power.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/region.cpp
@@ -210,6 +211,7 @@ set(SOURCES
   ${SOURCE_DIR}/wxWidgets/src/msw/statbmp.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/stattext.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/stdpaths.cpp
+  ${SOURCE_DIR}/wxWidgets/src/msw/taskdlg.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/textctrl.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/textentry.cpp
   ${SOURCE_DIR}/wxWidgets/src/msw/textmeasure.cpp
