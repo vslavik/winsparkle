@@ -288,6 +288,50 @@ protected:
     virtual WXHINSTANCE GetModule() const { return UI::GetDllHINSTANCE(); }
 };
 
+class ScopedCommonControlsV6
+{
+public:
+    explicit ScopedCommonControlsV6(HMODULE module)
+    {
+        if ( module == GetModuleHandle(NULL) )
+            return; // Statically linked: use the host's manifest.
+
+        ACTCTXW manifest = {};
+        manifest.cbSize = sizeof(manifest);
+        manifest.dwFlags = ACTCTX_FLAG_HMODULE_VALID | ACTCTX_FLAG_RESOURCE_NAME_VALID;
+        manifest.hModule = module;
+        manifest.lpResourceName = ISOLATIONAWARE_MANIFEST_RESOURCE_ID;
+
+        HANDLE context = CreateActCtxW(&manifest);
+        if ( context != INVALID_HANDLE_VALUE )
+        {
+            if ( ActivateActCtx(context, &m_cookie) )
+            {
+                m_context = context;
+                return;
+            }
+            ReleaseActCtx(context);
+        }
+        LogWarning("Could not activate the WinSparkle DLL manifest.");
+    }
+
+    ~ScopedCommonControlsV6()
+    {
+        if ( m_context != INVALID_HANDLE_VALUE )
+        {
+            DeactivateActCtx(0, m_cookie);
+            ReleaseActCtx(m_context);
+        }
+    }
+
+    ScopedCommonControlsV6(const ScopedCommonControlsV6&) = delete;
+    ScopedCommonControlsV6& operator=(const ScopedCommonControlsV6&) = delete;
+
+private:
+    HANDLE m_context = INVALID_HANDLE_VALUE;
+    ULONG_PTR m_cookie = 0;
+};
+
 } // anonymous namespace
 
 
@@ -1419,6 +1463,12 @@ void UI::Run()
         // and use the hInstance of the containing program.
         ms_hInstance = GetModuleHandle(NULL);
     }
+
+    // The UI thread inherits the host's activation context. Activate our DLL
+    // manifest here so wx uses Common Controls v6 even in a host app using v5.
+    // Since this is done on our own thread and is a thread-local change,
+    // it won't affect the host app.
+    ScopedCommonControlsV6 activationContext(ms_hInstance);
 
     // IMPLEMENT_WXWIN_MAIN does this as the first thing
     wxDISABLE_DEBUG_SUPPORT();
