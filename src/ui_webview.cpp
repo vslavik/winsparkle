@@ -112,12 +112,20 @@ void EmbeddedWebView::EnsureBrowser()
     // as well, as we can only "hijack" the event once the release notes page was loaded
     m_browser->Bind(wxEVT_WEBVIEW_NAVIGATING, [this](wxWebViewEvent& evt)
         {
-            auto& url = evt.GetURL();
-            if (this->m_webBrowserState.PageLoaded && url.starts_with("http"))
-            {
-                wxLaunchDefaultBrowser(url);
-                evt.Veto();
-            }
+            const auto& url = evt.GetURL();
+
+            if (!this->m_webBrowserState.PageLoaded)
+                return;
+
+            if (!url.starts_with("http"))
+                return;
+
+            // relative fragment links within the same page or reloads shouldn't open the browser
+            if (url.BeforeFirst('#') == m_browser->GetCurrentURL().BeforeFirst('#'))
+                return;
+
+            wxLaunchDefaultBrowser(url);
+            evt.Veto();
         });
 
     // Links with target="_blank" generate a separate event.
