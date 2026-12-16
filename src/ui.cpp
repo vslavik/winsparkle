@@ -288,6 +288,50 @@ protected:
     virtual WXHINSTANCE GetModule() const { return UI::GetDllHINSTANCE(); }
 };
 
+wxString NormalizeLanguage(wxString language)
+{
+    language.Replace("-", "_");
+
+    static const struct { const char *code; const char *catalog; } aliases[] = {
+        { "pt",         "pt_BR" },     // CLDR and Microsoft default
+        { "sr@latin",   "sr_latin" },
+        { "sr_latn",    "sr_latin" },
+        { "sr_latn_ba", "sr_latin" },
+        { "sr_latn_me", "sr_latin" },
+        { "sr_latn_rs", "sr_latin" },
+        { "sr_latn_xk", "sr_latin" },
+        { "sr_latn_yu", "sr_latin" },
+        { "zh_hans",    "zh_CN" },
+        { "zh_hans_cn", "zh_CN" },
+        { "zh_hans_hk", "zh_CN" },
+        { "zh_hans_mo", "zh_CN" },
+        { "zh_hans_sg", "zh_CN" },
+        { "zh_hans_tw", "zh_CN" },
+        { "zh_hant",    "zh_TW" },
+        { "zh_hant_cn", "zh_TW" },
+        { "zh_hant_hk", "zh_TW" },
+        { "zh_hant_mo", "zh_TW" },
+        { "zh_hant_sg", "zh_TW" },
+        { "zh_hant_tw", "zh_TW" },
+        { "zh_hk",      "zh_TW" },
+        { "zh_mo",      "zh_TW" },
+        { "zh_sg",      "zh_CN" }
+    };
+
+    const wxString key = language.Lower();
+    for ( const auto& alias : aliases )
+    {
+        if ( key == alias.code )
+        {
+            language = alias.catalog;
+            break;
+        }
+    }
+
+    return language;
+}
+
+
 class ScopedCommonControlsV6
 {
 public:
@@ -1244,13 +1288,11 @@ bool App::OnInit()
         }
         // else: just use the default on Windows XP
     }
-    language.Replace("-", "_");
-
     wxTranslations *trans = new wxTranslations();
     wxTranslations::Set(trans);
 
     trans->SetLoader(new DllTranslationsLoader());
-    trans->SetLanguage(language);
+    trans->SetLanguage(NormalizeLanguage(language));
     trans->AddCatalog("winsparkle");
 
     return true;
