@@ -89,6 +89,9 @@
     <ClCompile Include="wxWidgets\src\common\ctrlsub.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="wxWidgets\src\common\curbndl.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="wxWidgets\src\common\dcbase.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -128,10 +131,16 @@
     <ClCompile Include="wxWidgets\src\common\file.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="wxWidgets\src\common\fileback.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="wxWidgets\src\common\filefn.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="wxWidgets\src\common\filename.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="wxWidgets\src\common\filesys.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="wxWidgets\src\common\fmapbase.cpp">
@@ -206,6 +215,9 @@
     <ClCompile Include="wxWidgets\src\common\mousemanager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="wxWidgets\src\common\mstream.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="wxWidgets\src\common\msgout.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -266,9 +278,6 @@
     <ClCompile Include="wxWidgets\src\common\string.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="wxWidgets\src\common\stringimpl.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="wxWidgets\src\common\stringops.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -288,9 +297,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="wxWidgets\src\common\textmeasurecmn.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="wxWidgets\src\common\threadinfo.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="wxWidgets\src\common\time.cpp">
@@ -399,6 +405,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="wxWidgets\src\msw\cursor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="wxWidgets\src\msw\darkmode.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="wxWidgets\src\msw\dc.cpp">
@@ -522,6 +531,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="wxWidgets\src\msw\stdpaths.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="wxWidgets\src\msw\taskdlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="wxWidgets\src\msw\textctrl.cpp">

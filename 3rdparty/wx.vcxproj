@@ -249,6 +249,7 @@
     <ClCompile Include="wxWidgets\src\common\convauto.cpp" />
     <ClCompile Include="wxWidgets\src\common\ctrlcmn.cpp" />
     <ClCompile Include="wxWidgets\src\common\ctrlsub.cpp" />
+    <ClCompile Include="wxWidgets\src\common\curbndl.cpp" />
     <ClCompile Include="wxWidgets\src\common\dcbase.cpp" />
     <ClCompile Include="wxWidgets\src\common\dcbufcmn.cpp" />
     <ClCompile Include="wxWidgets\src\common\dircmn.cpp" />
@@ -262,8 +263,10 @@
     <ClCompile Include="wxWidgets\src\common\extended.c" />
     <ClCompile Include="wxWidgets\src\common\ffile.cpp" />
     <ClCompile Include="wxWidgets\src\common\file.cpp" />
+    <ClCompile Include="wxWidgets\src\common\fileback.cpp" />
     <ClCompile Include="wxWidgets\src\common\filefn.cpp" />
     <ClCompile Include="wxWidgets\src\common\filename.cpp" />
+    <ClCompile Include="wxWidgets\src\common\filesys.cpp" />
     <ClCompile Include="wxWidgets\src\common\fmapbase.cpp" />
     <ClCompile Include="wxWidgets\src\common\fontcmn.cpp" />
     <ClCompile Include="wxWidgets\src\common\fontmap.cpp" />
@@ -288,6 +291,7 @@
     <ClCompile Include="wxWidgets\src\common\modalhook.cpp" />
     <ClCompile Include="wxWidgets\src\common\module.cpp" />
     <ClCompile Include="wxWidgets\src\common\mousemanager.cpp" />
+    <ClCompile Include="wxWidgets\src\common\mstream.cpp" />
     <ClCompile Include="wxWidgets\src\common\msgout.cpp" />
     <ClCompile Include="wxWidgets\src\common\numformatter.cpp" />
     <ClCompile Include="wxWidgets\src\common\object.cpp" />
@@ -308,7 +312,6 @@
     <ClCompile Include="wxWidgets\src\common\strconv.cpp" />
     <ClCompile Include="wxWidgets\src\common\stream.cpp" />
     <ClCompile Include="wxWidgets\src\common\string.cpp" />
-    <ClCompile Include="wxWidgets\src\common\stringimpl.cpp" />
     <ClCompile Include="wxWidgets\src\common\stringops.cpp" />
     <ClCompile Include="wxWidgets\src\common\strvararg.cpp" />
     <ClCompile Include="wxWidgets\src\common\sysopt.cpp" />
@@ -316,7 +319,6 @@
     <ClCompile Include="wxWidgets\src\common\textcmn.cpp" />
     <ClCompile Include="wxWidgets\src\common\textentrycmn.cpp" />
     <ClCompile Include="wxWidgets\src\common\textmeasurecmn.cpp" />
-    <ClCompile Include="wxWidgets\src\common\threadinfo.cpp" />
     <ClCompile Include="wxWidgets\src\common\time.cpp" />
     <ClCompile Include="wxWidgets\src\common\timercmn.cpp" />
     <ClCompile Include="wxWidgets\src\common\timerimpl.cpp" />
@@ -356,6 +358,7 @@
     <ClCompile Include="wxWidgets\src\msw\colour.cpp" />
     <ClCompile Include="wxWidgets\src\msw\control.cpp" />
     <ClCompile Include="wxWidgets\src\msw\cursor.cpp" />
+    <ClCompile Include="wxWidgets\src\msw\darkmode.cpp" />
     <ClCompile Include="wxWidgets\src\msw\dc.cpp" />
     <ClCompile Include="wxWidgets\src\msw\dcclient.cpp" />
     <ClCompile Include="wxWidgets\src\msw\dcmemory.cpp" />
@@ -398,6 +401,7 @@
     <ClCompile Include="wxWidgets\src\msw\statbmp.cpp" />
     <ClCompile Include="wxWidgets\src\msw\stattext.cpp" />
     <ClCompile Include="wxWidgets\src\msw\stdpaths.cpp" />
+    <ClCompile Include="wxWidgets\src\msw\taskdlg.cpp" />
     <ClCompile Include="wxWidgets\src\msw\textctrl.cpp" />
     <ClCompile Include="wxWidgets\src\msw\textentry.cpp" />
     <ClCompile Include="wxWidgets\src\msw\textmeasure.cpp" />

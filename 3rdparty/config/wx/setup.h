@@ -35,6 +35,7 @@
 //
 // Recommended setting: 0 (please update your code)
 #define WXWIN_COMPATIBILITY_2_8 0
+#define WXWIN_COMPATIBILITY_3_2 0
 
 // This setting determines the compatibility with 3.0 API: set it to 0 to
 // flag all cases of using deprecated functions.
@@ -191,6 +192,12 @@
 #ifndef wxUSE_UNICODE
     #define wxUSE_UNICODE 1
 #endif
+
+// Set to 1 to use UTF-8 for wxString's internal storage.
+#define wxUSE_UNICODE_UTF8 0
+
+// Set to 1 to assume all narrow strings use UTF-8 (requires wxUSE_UNICODE_UTF8).
+#define wxUSE_UTF8_LOCALE_ONLY 0
 
 // ----------------------------------------------------------------------------
 // global features
@@ -732,7 +739,7 @@
 #define wxUSE_REGEX       0
 
 // wxSystemOptions class
-#define wxUSE_SYSTEM_OPTIONS 1
+#define wxUSE_SYSTEM_OPTIONS 0
 
 // wxSound class
 #define wxUSE_SOUND      0
@@ -793,6 +800,9 @@
 //
 // Recommended setting: 1
 #define wxUSE_WEBVIEW 1
+
+// Use the Chromium Embedded Framework wxWebView backend
+#define wxUSE_WEBVIEW_CHROMIUM 0
 
 // Use the IE wxWebView backend
 //
@@ -1591,6 +1601,9 @@
 // Set to 1 to use external nanosvg library when wxUSE_NANOSVG is enabled
 #define wxUSE_NANOSVG_EXTERNAL 0
 
+// Set to 1 for SVG rasterizing support using LunaSVG
+#define wxUSE_LUNASVG       0
+
 // Set to 1 for TGA format support (loading only)
 #define wxUSE_TGA           0
 
@@ -1614,6 +1627,9 @@
 
 // Set to 1 to compile in wxPalette class
 #define wxUSE_PALETTE       0
+
+// Set to 1 for WebP format support (requires libwebp)
+#define wxUSE_LIBWEBP       0
 
 // ----------------------------------------------------------------------------
 // wxUniversal-only options
@@ -1769,6 +1785,9 @@
 
 // Set to 1 to compile MS Windows XP theme engine support
 #define wxUSE_UXTHEME           1
+
+// Enable when the WinSparkle UI supports dark mode.
+#define wxUSE_DARK_MODE 0
 
 // Set to 1 to use InkEdit control (Tablet PC), if available
 #define wxUSE_INKEDIT  0
