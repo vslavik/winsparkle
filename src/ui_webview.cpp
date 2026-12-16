@@ -117,6 +117,10 @@ void EmbeddedWebView::EnsureBrowser()
             if (!this->m_webBrowserState.PageLoaded)
                 return;
 
+            // anything *not* user initiated shouldn't open the browser
+            if (evt.GetNavigationAction() == wxWEBVIEW_NAV_ACTION_OTHER)
+                return;
+
             if (!url.starts_with("http"))
                 return;
 
