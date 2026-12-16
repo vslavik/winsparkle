@@ -739,7 +739,7 @@
 #define wxUSE_REGEX       0
 
 // wxSystemOptions class
-#define wxUSE_SYSTEM_OPTIONS 1
+#define wxUSE_SYSTEM_OPTIONS 0
 
 // wxSound class
 #define wxUSE_SOUND      0
