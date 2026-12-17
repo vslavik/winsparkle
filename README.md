@@ -76,11 +76,9 @@ See the output of `winsparkle-tool --help` for more information.
 On Linux, macOS and other Unix systems, install the libsodium development files and
 pkg-config, then run `make -C tools` to build `tools/winsparkle-tool` from the checkout.
 
-To sign an update with Docker, run this command from the directory containing
-your private key and installer.
-
+The tool is also available via Docker:
 ```sh
-docker run --rm -v "$PWD:/work:ro" ghcr.io/vslavik/winsparkle-tool:latest sign -f private.key Updater.exe
+docker run --rm -v "$PWD:/work:ro" ghcr.io/vslavik/winsparkle-tool --help
 ```
 
 
@@ -118,6 +116,11 @@ For example:
 ```
 $ winsparkle-tool sign --verbose --private-key-file private.key Updater.exe
 sparkle:edSignature="JhQ69mgRxjNxS35zmMu6bMd9UlkCC/tkCiSR4SXQOfBwwH1FkqYSgNyT5dbWjnw5F1c/6/LqbCGw+WckvJiOBw==" length="1736832"
+```
+
+Or with Docker:
+```
+docker run --rm -v "$PWD:/work:ro" ghcr.io/vslavik/winsparkle-tool sign -f private.key Updater.exe
 ```
 
 
