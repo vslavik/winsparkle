@@ -26,8 +26,12 @@
 #ifndef WINSPARKLE_BASE64_H
 #define WINSPARKLE_BASE64_H
 
+#ifdef _WIN32
 #include "wrapwin.h"
 #include <wincrypt.h>
+#else
+#include <sodium/utils.h>
+#endif
 
 #include <string>
 #include <vector>
@@ -42,6 +46,8 @@
 
 namespace winsparkle
 {
+
+#ifdef _WIN32
 
 inline std::string EncodeBase64(const uint8_t* data, size_t len)
 {
@@ -102,6 +108,37 @@ inline std::vector<uint8_t> DecodePEMToDER(const std::string& pem)
 {
     return detail::Decode(pem, CRYPT_STRING_BASE64HEADER);
 }
+
+#else // Unix
+
+inline std::string EncodeBase64(const uint8_t* data, size_t len)
+{
+    if (len == 0)
+        return {};
+
+    const auto variant = sodium_base64_VARIANT_ORIGINAL;
+    const auto base64_len = sodium_base64_encoded_len(len, variant);
+    std::string str(base64_len - 1, '\0');
+    sodium_bin2base64(str.data(), base64_len, data, len, variant);
+    return str;
+}
+
+inline std::vector<uint8_t> DecodeBase64(const std::string& base64)
+{
+    if (base64.empty())
+        return {};
+
+    std::vector<uint8_t> bin(base64.size());
+    size_t size;
+    if (sodium_base642bin(bin.data(), bin.size(), base64.data(), base64.size(),
+                          nullptr, &size, nullptr, sodium_base64_VARIANT_ORIGINAL) != 0)
+        throw std::invalid_argument("Failed to decode base64 data");
+
+    bin.resize(size);
+    return bin;
+}
+
+#endif // !Unix
 
 } // namespace winsparkle
 

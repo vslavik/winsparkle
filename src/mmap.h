@@ -26,14 +26,21 @@
 #ifndef WINSPARKLE_MMAP_H
 #define WINSPARKLE_MMAP_H
 
+#ifdef _WIN32
 #include "error.h"
 #include "wrapwin.h"
+#else
+#include <fstream>
+#include <stdexcept>
+#endif
 
 #include <cstdint>
 #include <string>
 
 namespace winsparkle
 {
+
+#ifdef _WIN32
 
 namespace detail
 {
@@ -120,6 +127,32 @@ inline auto WithMappedFile(const std::wstring& filename, T&& callback)
                                 nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     return detail::WithMappedFile(handle, callback);
 }
+
+#else // Unix
+
+template<typename T>
+inline auto WithMappedFile(const std::string& filename, T&& callback)
+{
+    // Only winsparkle-tool uses this on Unix, so don't bother with mmap();
+    // reading the whole file keeps the code simple
+
+    std::ifstream file(filename, std::ios::binary | std::ios::ate);
+    if (!file)
+        throw std::runtime_error("Failed to open file");
+
+    const std::streamoff length = file.tellg();
+    if (length < 0)
+        throw std::runtime_error("Failed to get file size");
+
+    std::string data(length, '\0');
+    file.seekg(0);
+    if (!file.read(data.data(), length))
+        throw std::runtime_error("Failed to read file");
+
+    return callback(reinterpret_cast<const uint8_t*>(data.data()), data.size());
+}
+
+#endif // !Unix
 
 } // namespace winsparkle
 

@@ -52,6 +52,8 @@ void EmbeddedWebView::EnsureBrowser()
     // MSIE. See https://github.com/vslavik/winsparkle/issues/155 and
     // https://github.com/wxWidgets/wxWidgets/issues/14768
     m_browser = wxWebView::New(this, wxID_ANY, "about:blank", wxDefaultPosition, GetClientSize());
+  
+    m_browser->SetBackgroundColour(GetBackgroundColour());
 
     m_browser->SetBackgroundColour(GetBackgroundColour());
 

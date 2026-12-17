@@ -28,6 +28,10 @@
 #include <argparse/argparse.hpp>
 #include <ed25519.h>
 
+#ifndef _WIN32
+#include <sys/stat.h>
+#endif
+
 #include <iostream>
 #include <fstream>
 #include <stdexcept>
@@ -117,6 +121,9 @@ void generate_key(const std::string& private_key_file)
     KeyData key;
     ed25519_create_keypair(key.public_key, key.private_key, seed);
 
+#ifndef _WIN32
+    umask(0077);
+#endif
     std::ofstream file(private_key_file);
     if (!file)
     {

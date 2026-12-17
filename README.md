@@ -69,9 +69,20 @@ Older DSA-based signatures are also supported, but they are deprecated and will 
 
 ### Companion tool
 
-WinSparkle provides a companion tool, `winsparkle-tool`, to generate keys and sign your updates using EdDSA signatures. This tool is included in the binary package under the `bin` directory, in the NuGet package (in the `tools` directory, pointed to by the `$(WinSparkleTool)` property), or you can compile it from source.
+WinSparkle provides a companion tool, `winsparkle-tool`, to generate keys and sign your updates using EdDSA signatures. This tool is included in the binary package under the `bin` directory, in the NuGet package (in the `tools` directory, pointed to by the `$(WinSparkleTool)` property), or you can compile it from source (Linux and other POSIX systems are supported too).
 
 See the output of `winsparkle-tool --help` for more information.
+
+On Linux, macOS and other Unix systems, install the libsodium development files and
+pkg-config, then run `make -C tools` to build `tools/winsparkle-tool` from the checkout.
+
+To sign an update with Docker, run this command from the directory containing
+your private key and installer.
+
+```sh
+docker run --rm -v "$PWD:/work:ro" ghcr.io/vslavik/winsparkle-tool:latest sign -f private.key Updater.exe
+```
+
 
 ### Prepare signing with EdDSA signatures:
 
